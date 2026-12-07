@@ -45,12 +45,34 @@ document.addEventListener("DOMContentLoaded", () => {
   if (contactForm) {
     const status = contactForm.querySelector("[data-form-status]");
     const submit = contactForm.querySelector("button[type='submit']");
+    const userType = contactForm.querySelector("[name='user_type']");
+    const licenseTypeField = contactForm.querySelector("[data-license-type-field]");
+    const licenseType = contactForm.querySelector("[name='license_type']");
+
+    const syncLicenseType = () => {
+      if (!userType || !licenseTypeField || !licenseType) return;
+
+      const isLicensedAgent = userType.value === "Licensed insurance agent";
+      licenseTypeField.hidden = !isLicensedAgent;
+      licenseType.disabled = !isLicensedAgent;
+      licenseType.required = isLicensedAgent;
+
+      if (!isLicensedAgent) licenseType.value = "";
+    };
+
+    userType?.addEventListener("change", syncLicenseType);
+    syncLicenseType();
 
     contactForm.addEventListener("submit", (event) => {
       event.preventDefault();
+      syncLicenseType();
 
       const formData = new FormData(contactForm);
-      const required = ["name", "email", "user_type", "message"];
+      const required = [
+        "name", "email", "user_type",
+        ...(licenseType?.required ? ["license_type"] : []),
+        "message"
+      ];
       const missing = required.filter((key) => !String(formData.get(key) || "").trim());
 
       if (missing.length) {
@@ -79,6 +101,7 @@ document.addEventListener("DOMContentLoaded", () => {
         `Phone: ${formData.get("phone") || "Not provided"}`,
         `Company: ${formData.get("company") || "Not provided"}`,
         `I am: ${formData.get("user_type")}`,
+        ...(formData.get("license_type") ? [`License type: ${formData.get("license_type")}`] : []),
         "",
         String(formData.get("message") || "")
       ];

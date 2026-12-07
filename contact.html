@@ -49,7 +49,26 @@
               <div class="field"><label for="email">Email address *</label><input id="email" type="email" name="email" autocomplete="email" required></div>
               <div class="field"><label for="phone">Phone number</label><input id="phone" type="tel" name="phone" autocomplete="tel"></div>
               <div class="field"><label for="company">Company</label><input id="company" name="company" autocomplete="organization"></div>
-              <div class="field full"><label for="user_type">I am *</label><select id="user_type" name="user_type" required><option value="">Select one</option><option>Insurance company</option><option>Insurance agent</option><option>Job seeker</option><option>Business partner</option><option>Other</option></select></div>
+              <div class="field full">
+                <label for="user_type">I am *</label>
+                <select id="user_type" name="user_type" required>
+                  <option value="">Select one</option>
+                  <option>Insurance company</option>
+                  <option>Insurance agent</option>
+                  <option>Licensed insurance agent</option>
+                  <option>Job seeker</option>
+                  <option>Business partner</option>
+                  <option>Other</option>
+                </select>
+              </div>
+              <div class="field full" data-license-type-field hidden>
+                <label for="license_type">License type *</label>
+                <select id="license_type" name="license_type" disabled>
+                  <option value="">Select license type</option>
+                  <option>Life and health</option>
+                  <option>Property and casualty</option>
+                </select>
+              </div>
               <div class="field full"><label for="subject">Subject</label><input id="subject" name="subject" value="Agent Flux website inquiry"></div>
               <div class="field full"><label for="message">Message *</label><textarea id="message" name="message" required placeholder="Share your hiring need, career goal, or partnership question."></textarea></div>
             </div>

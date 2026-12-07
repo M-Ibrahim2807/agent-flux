@@ -657,6 +657,10 @@ section {
   grid-column: 1 / -1;
 }
 
+.field[hidden] {
+  display: none;
+}
+
 label {
   color: #25334a;
   font-weight: 550;
