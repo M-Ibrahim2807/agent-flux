@@ -46,31 +46,34 @@ document.addEventListener("DOMContentLoaded", () => {
     const status = contactForm.querySelector("[data-form-status]");
     const submit = contactForm.querySelector("button[type='submit']");
     const userType = contactForm.querySelector("[name='user_type']");
-    const licenseTypeField = contactForm.querySelector("[data-license-type-field]");
-    const licenseType = contactForm.querySelector("[name='license_type']");
+    const agentFields = contactForm.querySelectorAll("[data-agent-field]");
 
-    const syncLicenseType = () => {
-      if (!userType || !licenseTypeField || !licenseType) return;
+    const syncAgentFields = () => {
+      const isLicensedAgent = userType?.value === "Licensed insurance agent";
 
-      const isLicensedAgent = userType.value === "Licensed insurance agent";
-      licenseTypeField.hidden = !isLicensedAgent;
-      licenseType.disabled = !isLicensedAgent;
-      licenseType.required = isLicensedAgent;
+      agentFields.forEach((field) => {
+        const control = field.querySelector("input, select");
+        if (!control) return;
 
-      if (!isLicensedAgent) licenseType.value = "";
+        field.hidden = !isLicensedAgent;
+        control.disabled = !isLicensedAgent;
+        control.required = isLicensedAgent;
+
+        if (!isLicensedAgent) control.value = "";
+      });
     };
 
-    userType?.addEventListener("change", syncLicenseType);
-    syncLicenseType();
+    userType?.addEventListener("change", syncAgentFields);
+    syncAgentFields();
 
     contactForm.addEventListener("submit", (event) => {
       event.preventDefault();
-      syncLicenseType();
+      syncAgentFields();
 
       const formData = new FormData(contactForm);
       const required = [
-        "name", "email", "user_type",
-        ...(licenseType?.required ? ["license_type"] : []),
+        "first_name", "last_name", "email", "user_type",
+        ...(formData.get("user_type") === "Licensed insurance agent" ? ["license_type", "npn"] : []),
         "message"
       ];
       const missing = required.filter((key) => !String(formData.get(key) || "").trim());
@@ -90,18 +93,28 @@ document.addEventListener("DOMContentLoaded", () => {
         return;
       }
 
+      const npn = String(formData.get("npn") || "").trim();
+      if (formData.has("npn") && !/^[0-9]+$/.test(npn)) {
+        status.textContent = "Please enter your National Producer Number using digits only.";
+        status.className = "form-status error";
+        contactForm.querySelector("[name='npn']")?.focus();
+        return;
+      }
+
       submit.disabled = true;
       status.textContent = "Opening your email client with the prepared message...";
       status.className = "form-status";
 
       const subject = encodeURIComponent(formData.get("subject") || "Agent Flux website inquiry");
       const bodyLines = [
-        `Name: ${formData.get("name")}`,
+        `First name: ${String(formData.get("first_name") || "").trim()}`,
+        `Last name: ${String(formData.get("last_name") || "").trim()}`,
         `Email: ${formData.get("email")}`,
         `Phone: ${formData.get("phone") || "Not provided"}`,
         `Company: ${formData.get("company") || "Not provided"}`,
         `I am: ${formData.get("user_type")}`,
         ...(formData.get("license_type") ? [`License type: ${formData.get("license_type")}`] : []),
+        ...(npn ? [`National Producer Number (NPN): ${npn}`] : []),
         "",
         String(formData.get("message") || "")
       ];

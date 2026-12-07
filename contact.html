@@ -45,10 +45,11 @@
         <div class="form-card">
           <form id="contact-form" data-contact-form novalidate>
             <div class="form-grid">
-              <div class="field"><label for="name">Full name *</label><input id="name" name="name" autocomplete="name" required></div>
+              <div class="field"><label for="first_name">First name *</label><input id="first_name" name="first_name" autocomplete="given-name" required></div>
+              <div class="field"><label for="last_name">Last name *</label><input id="last_name" name="last_name" autocomplete="family-name" required></div>
               <div class="field"><label for="email">Email address *</label><input id="email" type="email" name="email" autocomplete="email" required></div>
               <div class="field"><label for="phone">Phone number</label><input id="phone" type="tel" name="phone" autocomplete="tel"></div>
-              <div class="field"><label for="company">Company</label><input id="company" name="company" autocomplete="organization"></div>
+              <div class="field full"><label for="company">Company</label><input id="company" name="company" autocomplete="organization"></div>
               <div class="field full">
                 <label for="user_type">I am *</label>
                 <select id="user_type" name="user_type" required>
@@ -60,13 +61,17 @@
                   <option>Other</option>
                 </select>
               </div>
-              <div class="field full" data-license-type-field hidden>
+              <div class="field full" data-agent-field hidden>
                 <label for="license_type">License type *</label>
                 <select id="license_type" name="license_type" disabled>
                   <option value="">Select license type</option>
                   <option>Life and health</option>
                   <option>Property and casualty</option>
                 </select>
+              </div>
+              <div class="field full" data-agent-field hidden>
+                <label for="npn">National Producer Number (NPN) *</label>
+                <input id="npn" name="npn" type="text" inputmode="numeric" pattern="[0-9]+" disabled>
               </div>
               <div class="field full"><label for="subject">Subject</label><input id="subject" name="subject" value="Agent Flux website inquiry"></div>
               <div class="field full"><label for="message">Message *</label><textarea id="message" name="message" required placeholder="Share your hiring need, career goal, or partnership question."></textarea></div>
