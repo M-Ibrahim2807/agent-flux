@@ -25,5 +25,5 @@ streamlit run app.py
 ## Bundled assets
 
 - Inter Variable is served locally from `fonts/InterVariable.woff2`. Its SIL Open Font License is included in `fonts/LICENSE.txt`. Source: [Inter by Rasmus Andersson](https://rsms.me/inter/).
-- The home hero uses [a business meeting photograph by fauxels on Pexels](https://www.pexels.com/photo/photo-of-three-people-smiling-while-having-a-meeting-3184338/), downloaded under the [Pexels License](https://www.pexels.com/license/). Local JPEG sizes of 640, 960, and 1600 pixels let the browser select an image for the available screen width.
+- The home hero background uses [the supplied insurance photograph from Pexels](https://images.pexels.com/photos/7731326/pexels-photo-7731326.jpeg), downloaded under the [Pexels License](https://www.pexels.com/license/). Local JPEG sizes of 640, 960, and 1600 pixels let the browser select an image for the available screen width. A dark overlay keeps the text readable above the photograph.
 - The Streamlit preview embeds the font and image assets, including the responsive hero sources, directly into each page.
