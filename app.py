@@ -27,13 +27,18 @@ def data_uri(path: Path) -> str:
 
 def inline_static(html: str) -> str:
     css = (ROOT / "css" / "style.css").read_text(encoding="utf-8")
+    css = css.replace("../fonts/InterVariable.woff2", data_uri(ROOT / "fonts" / "InterVariable.woff2"))
     js = (ROOT / "js" / "script.js").read_text(encoding="utf-8")
     html = html.replace('<link rel="stylesheet" href="css/style.css">', f"<style>{css}</style>")
     html = html.replace('<script src="js/script.js" defer></script>', f"<script>{js}</script>")
 
     for asset in (ROOT / "images").rglob("*"):
         if asset.is_file():
-            html = html.replace(f"images/{asset.relative_to(ROOT / 'images').as_posix()}", data_uri(asset))
+            relative = asset.relative_to(ROOT).as_posix()
+            uri = data_uri(asset)
+            html = html.replace(f'"{relative}"', f'"{uri}"')
+            html = html.replace(f'"{relative} ', f'"{uri} ')
+            html = html.replace(f', {relative} ', f', {uri} ')
 
     return html
 

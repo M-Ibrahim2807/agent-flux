@@ -20,5 +20,10 @@ streamlit run app.py
 
 - Keep page links and image paths validated before deploy.
 - Use `images/agent-flux-mark.svg` for the lightweight site logo.
-- Replace placeholder social links with verified Agent Flux profiles.
 - Connect the contact form to a secure backend before production lead routing.
+
+## Bundled assets
+
+- Inter Variable is served locally from `fonts/InterVariable.woff2`. Its SIL Open Font License is included in `fonts/LICENSE.txt`. Source: [Inter by Rasmus Andersson](https://rsms.me/inter/).
+- The home hero uses [a business meeting photograph by fauxels on Pexels](https://www.pexels.com/photo/photo-of-three-people-smiling-while-having-a-meeting-3184338/), downloaded under the [Pexels License](https://www.pexels.com/license/). Local JPEG sizes of 640, 960, and 1600 pixels let the browser select an image for the available screen width.
+- The Streamlit preview embeds the font and image assets, including the responsive hero sources, directly into each page.
