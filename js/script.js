@@ -83,10 +83,10 @@ document.addEventListener("DOMContentLoaded", () => {
         String(formData.get("message") || "")
       ];
 
-      window.location.href = `mailto:mansoor@agentflux.us?subject=${subject}&body=${encodeURIComponent(bodyLines.join("\n"))}`;
+      window.location.href = `mailto:admin@agentflux.us?subject=${subject}&body=${encodeURIComponent(bodyLines.join("\n"))}`;
 
       window.setTimeout(() => {
-        status.textContent = "Your email client should now have a prepared message. You can also email mansoor@agentflux.us directly.";
+        status.textContent = "Your email client should now have a prepared message. You can also email admin@agentflux.us directly.";
         status.className = "form-status success";
         submit.disabled = false;
       }, 700);
