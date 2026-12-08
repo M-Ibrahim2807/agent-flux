@@ -1,0 +1,7 @@
+project_id = "agent-flux"
+
+[functions.contact-submit]
+# Visitors do not sign in. The handler verifies Turnstile before accepting data.
+verify_jwt = false
+entrypoint = "./functions/contact-submit/index.ts"
+

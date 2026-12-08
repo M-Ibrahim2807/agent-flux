@@ -20,7 +20,15 @@ streamlit run app.py
 
 - Keep page links and image paths validated before deploy.
 - Use `images/agent-flux-mark.svg` for the lightweight site logo.
-- Connect the contact form to a secure backend before production lead routing.
+- Complete [SUPABASE_SETUP.md](SUPABASE_SETUP.md) before publishing the automatic contact form.
+
+## Contact submissions
+
+The form sends inquiries to a Supabase Edge Function, stores them privately in PostgreSQL, and requests email notifications through Resend. Cloudflare Turnstile protects the public endpoint. Follow the complete [setup and deployment guide](SUPABASE_SETUP.md) to connect your accounts.
+
+Set the function URL and public Turnstile site key in `js/contact-config.js`. Private keys belong in Supabase function secrets. Until the public settings are supplied, the form shows a direct-contact message and keeps online submission disabled.
+
+The frontend keeps the existing HTML/CSS/JavaScript stack. The Streamlit preview embeds the new form scripts as well as the existing local font and images.
 
 ## Bundled assets
 

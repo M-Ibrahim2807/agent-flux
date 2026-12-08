@@ -34,7 +34,7 @@
         <aside class="contact-box" aria-label="Contact details">
           <span class="section-kicker">Get in touch</span>
           <h2>One direct contact path.</h2>
-          <p class="lead">Use the form to prepare an email to our recruiting team, or contact us directly by phone or email.</p>
+          <p class="lead">Send a message to our recruiting team, or contact us directly by phone or email.</p>
           <div class="contact-methods">
             <div class="method"><strong>Contact person</strong><span>Mansoor</span></div>
             <div class="method"><strong>Phone</strong><a href="tel:+19565272776">+1 (956) 527-2776</a></div>
@@ -43,13 +43,14 @@
           </div>
         </aside>
         <div class="form-card">
-          <form id="contact-form" data-contact-form novalidate>
+          <form id="contact-form" data-contact-form method="post" novalidate>
+            <fieldset class="form-fields" data-contact-fields aria-label="Your contact details">
             <div class="form-grid">
-              <div class="field"><label for="first_name">First name *</label><input id="first_name" name="first_name" autocomplete="given-name" required></div>
-              <div class="field"><label for="last_name">Last name *</label><input id="last_name" name="last_name" autocomplete="family-name" required></div>
-              <div class="field"><label for="email">Email address *</label><input id="email" type="email" name="email" autocomplete="email" required></div>
-              <div class="field"><label for="phone">Phone number</label><input id="phone" type="tel" name="phone" autocomplete="tel"></div>
-              <div class="field full"><label for="company">Company</label><input id="company" name="company" autocomplete="organization"></div>
+              <div class="field"><label for="first_name">First name *</label><input id="first_name" name="first_name" autocomplete="given-name" maxlength="80" required></div>
+              <div class="field"><label for="last_name">Last name *</label><input id="last_name" name="last_name" autocomplete="family-name" maxlength="80" required></div>
+              <div class="field"><label for="email">Email address *</label><input id="email" type="email" name="email" autocomplete="email" maxlength="254" required></div>
+              <div class="field"><label for="phone">Phone number</label><input id="phone" type="tel" name="phone" autocomplete="tel" maxlength="40"></div>
+              <div class="field full"><label for="company">Company</label><input id="company" name="company" autocomplete="organization" maxlength="160"></div>
               <div class="field full">
                 <label for="user_type">I am *</label>
                 <select id="user_type" name="user_type" required>
@@ -71,14 +72,18 @@
               </div>
               <div class="field full" data-agent-field hidden>
                 <label for="npn">National Producer Number (NPN) *</label>
-                <input id="npn" name="npn" type="text" inputmode="numeric" pattern="[0-9]+" disabled>
+                <input id="npn" name="npn" type="text" inputmode="numeric" pattern="[0-9]+" maxlength="32" disabled>
               </div>
-              <div class="field full"><label for="subject">Subject</label><input id="subject" name="subject" value="Agent Flux website inquiry"></div>
-              <div class="field full"><label for="message">Message *</label><textarea id="message" name="message" required placeholder="Share your hiring need, career goal, or partnership question."></textarea></div>
+              <div class="field full"><label for="subject">Subject</label><input id="subject" name="subject" maxlength="160" value="Agent Flux website inquiry"></div>
+              <div class="field full"><label for="message">Message *</label><textarea id="message" name="message" maxlength="5000" required placeholder="Share your hiring need, career goal, or partnership question."></textarea></div>
             </div>
-            <p class="form-note">Required fields are marked with an asterisk. The form opens a draft in your email app; review it and send it to complete your inquiry.</p>
-            <button class="btn btn-primary" type="submit">Prepare email message</button>
+            <div class="form-honeypot" aria-hidden="true"><label for="website">Leave this field empty</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
+            </fieldset>
+            <div class="form-verification" data-contact-verification aria-label="Verification"></div>
+            <p class="form-note">Required fields are marked with an asterisk. We use the details you submit to respond to your inquiry. Read our <a href="privacy.html">privacy policy</a>.</p>
+            <button class="btn btn-primary" type="submit" disabled>Send message</button>
             <p class="form-status" data-form-status role="status" aria-live="polite"></p>
+            <noscript><p class="form-note">Please enable JavaScript to use this form, or email <a href="mailto:admin@agentflux.us">admin@agentflux.us</a> directly.</p></noscript>
           </form>
         </div>
       </div>
@@ -103,6 +108,8 @@
     <section class="cta"><div class="container cta-grid"><div><h2>Ready to start?</h2><p>Send a focused message and include whether you are hiring, applying, or partnering.</p></div><div class="cta-actions"><a class="btn btn-primary" href="#contact-form">Send message</a><a class="btn btn-secondary" href="employers.html">Employer solutions</a></div></div></section>
   </main>
   <footer class="site-footer"><div class="container footer-grid"><div class="footer-brand"><img src="images/agent-flux-mark.svg" width="48" height="48" alt=""><h2>Agent Flux</h2><p>Insurance recruitment for employers, candidates, and partner organizations across the United States.</p></div><div><h3>Company</h3><ul><li><a href="about.html">Why Choose Us</a></li><li><a href="partners.html">Partners</a></li><li><a href="contact.html">Contact</a></li></ul></div><div><h3>Solutions</h3><ul><li><a href="employers.html">Employers</a></li><li><a href="candidates.html">Candidates</a></li><li><a href="jobs.html">Jobs</a></li></ul></div><div><h3>Contact</h3><ul><li><a href="tel:+19565272776">+1 (956) 527-2776</a></li><li><a href="mailto:admin@agentflux.us">admin@agentflux.us</a></li><li>Serving insurance teams across the USA</li></ul></div></div><div class="container footer-bottom"><span>Copyright 2026 Agent Flux. All rights reserved.</span><span><a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></span></div></footer>
+  <script src="js/contact-config.js" defer></script>
   <script src="js/script.js" defer></script>
+  <script src="js/contact-form.js" defer></script>
 </body>
 </html>
